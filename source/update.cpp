@@ -59,9 +59,37 @@ namespace
         }
     }
 
+    bool check_paddle(Ball &ball, Paddle &paddle)
+    {
+        // clang-format off
+        const sf::Vector2f distance
+        {
+            std::abs(ball.position.x - paddle.position.x),
+            std::abs(ball.position.y - paddle.position.y)
+        };
+        // clang-format on
+
+        return distance.x < ball.radius + paddle.size.x / 2.f &&
+               distance.y < ball.radius + paddle.size.y / 2.f;
+    }
+
+    void check_rectangles(World &world)
+    {
+        // clang-format off
+        if (
+            check_paddle(world.ball, world.paddle_one) ||
+            check_paddle(world.ball, world.paddle_two)
+        )
+        {
+            world.ball.velocity.x *= -1.f;
+        }
+        // clang-format on
+    }
+
     void check_collisions(World &world)
     {
         check_boundaries(world);
+        check_rectangles(world);
     }
 }
 
