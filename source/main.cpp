@@ -3,22 +3,22 @@
 #include "update.hpp"
 #include "render.hpp"
 
-#include <SFML/Graphics.hpp>
+#include "raylib.h"
 
 int main()
 {
-    sf::Vector2 dimensions{constants::window::width, constants::window::height};
+    InitWindow(constants::window::width, constants::window::height, "Pong");
 
-    sf::RenderWindow window(sf::VideoMode(dimensions), "Pong Recreated in C++");
-
-    window.setFramerateLimit(constants::window::framerate);
+    SetTargetFPS(constants::window::framerate);
 
     World world;
     world.setup();
 
-    while (window.isOpen())
+    while (!WindowShouldClose())
     {
-        update(window, world);
-        render(window, world);
+        update(world);
+        render(world);
     }
+
+    CloseWindow();
 }

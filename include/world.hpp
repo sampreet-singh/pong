@@ -1,17 +1,17 @@
 #pragma once
 
-#include <SFML/System/Vector2.hpp>
+#include "raylib.h"
 
 struct Paddle
 {
-    sf::Vector2f position;
-    sf::Vector2f size;
+    Vector2 position;
+    Vector2 size;
 };
 
 struct Ball
 {
-    sf::Vector2f position;
-    sf::Vector2f velocity;
+    Vector2 position;
+    Vector2 velocity;
 
     float radius;
 };

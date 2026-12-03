@@ -1,27 +1,27 @@
 #include "input.hpp"
 
-#include <SFML/Window/Keyboard.hpp>
+#include "raylib.h"
 
 Input keyboard_input()
 {
     Input input{};
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
+    if (IsKeyDown(KEY_W))
     {
         input.paddle_one -= 1.f;
     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
+    if (IsKeyDown(KEY_S))
     {
         input.paddle_one += 1.f;
     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up))
+    if (IsKeyDown(KEY_UP))
     {
         input.paddle_two -= 1.f;
     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down))
+    if (IsKeyDown(KEY_DOWN))
     {
         input.paddle_two += 1.f;
     }

@@ -5,16 +5,16 @@
 
 namespace
 {
-    constexpr sf::Vector2f window_size{constants::window::width, constants::window::height};
-    constexpr sf::Vector2f paddle_size{constants::paddle::width, constants::paddle::height};
+    constexpr Vector2 window_size{constants::window::width, constants::window::height};
+    constexpr Vector2 paddle_size{constants::paddle::width, constants::paddle::height};
 
-    constexpr sf::Vector2f center = window_size / 2.f;
+    constexpr Vector2 center{window_size.x / 2.f, window_size.y / 2.f};
 
     std::mt19937 generator(std::random_device{}());
 
     std::uniform_real_distribution angle_distribution(-0.5f, 0.5f);
 
-    sf::Vector2f random_velocity()
+    Vector2 random_velocity()
     {
         const float angle = angle_distribution(generator);
 

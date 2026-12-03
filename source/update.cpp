@@ -2,7 +2,9 @@
 #include "input.hpp"
 #include "constants.hpp"
 
-#include <SFML/System/Clock.hpp>
+#include <cmath>
+
+#include "raymath.h"
 
 namespace
 {
@@ -24,11 +26,9 @@ namespace
 
     void update_positions(World &world)
     {
-        static sf::Clock clock;
+        float delta_time = GetFrameTime();
 
-        float delta_time = clock.restart().asSeconds();
-
-        world.ball.position += world.ball.velocity * delta_time;
+        world.ball.position = Vector2Add(world.ball.position, Vector2Scale(world.ball.velocity, delta_time));
 
         Input input = keyboard_input();
 
@@ -43,9 +43,9 @@ namespace
     {
         const float radius = world.ball.radius;
 
-        const sf::Vector2f minimum{radius, radius};
+        const Vector2 minimum{radius, radius};
         // clang-format off
-        const sf::Vector2f maximum
+        const Vector2 maximum
         {
             constants::window::width - radius,
             constants::window::height - radius
@@ -73,7 +73,7 @@ namespace
     bool check_paddle(Ball &ball, Paddle &paddle)
     {
         // clang-format off
-        const sf::Vector2f distance
+        const Vector2 distance
         {
             std::abs(ball.position.x - paddle.position.x),
             std::abs(ball.position.y - paddle.position.y)
@@ -108,16 +108,8 @@ namespace
     }
 }
 
-void update(sf::RenderWindow &window, World &world)
+void update(World &world)
 {
-    while (const std::optional event = window.pollEvent())
-    {
-        if (event->is<sf::Event::Closed>())
-        {
-            window.close();
-        }
-    }
-
     update_positions(world);
     check_collisions(world);
 }

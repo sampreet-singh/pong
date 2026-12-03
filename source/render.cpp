@@ -1,40 +1,32 @@
 #include "render.hpp"
 
-#include <SFML/Graphics.hpp>
-
-void render(sf::RenderWindow &window, const World &world)
+void render(const World &world)
 {
-    static sf::RectangleShape paddle_one;
-    static sf::RectangleShape paddle_two;
+    BeginDrawing();
 
-    static sf::CircleShape ball;
+    ClearBackground(BLACK);
 
-    static bool started = false;
+    DrawCircleV(world.ball.position, world.ball.radius, WHITE);
 
-    if (!started)
-    {
-        paddle_one.setSize(world.paddle_one.size);
-        paddle_two.setSize(world.paddle_two.size);
+    // clang-format off
+    DrawRectangle
+    (
+        world.paddle_one.position.x - world.paddle_one.size.x / 2.f,
+        world.paddle_one.position.y - world.paddle_one.size.y / 2.f,
+        world.paddle_one.size.x,
+        world.paddle_one.size.y,
+        WHITE
+    );
 
-        paddle_one.setOrigin(world.paddle_one.size / 2.f);
-        paddle_two.setOrigin(world.paddle_two.size / 2.f);
+    DrawRectangle
+    (
+        world.paddle_two.position.x - world.paddle_two.size.x / 2.f,
+        world.paddle_two.position.y - world.paddle_two.size.y / 2.f,
+        world.paddle_two.size.x,
+        world.paddle_two.size.y,
+        WHITE
+    );
+    // clang-format on
 
-        ball.setRadius(world.ball.radius);
-        ball.setOrigin({world.ball.radius, world.ball.radius});
-
-        started = true;
-    }
-
-    paddle_one.setPosition(world.paddle_one.position);
-    paddle_two.setPosition(world.paddle_two.position);
-
-    ball.setPosition(world.ball.position);
-
-    window.clear();
-
-    window.draw(paddle_one);
-    window.draw(ball);
-    window.draw(paddle_two);
-
-    window.display();
+    EndDrawing();
 }
