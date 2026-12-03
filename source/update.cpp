@@ -57,9 +57,16 @@ namespace
             world.reset();
         }
 
-        if (world.ball.position.y < minimum.y || world.ball.position.y > maximum.y)
+        if (world.ball.position.y < minimum.y)
         {
             world.ball.velocity.y *= -1.f;
+            world.ball.position.y = minimum.y;
+        }
+
+        if (world.ball.position.y > maximum.y)
+        {
+            world.ball.velocity.y *= -1.f;
+            world.ball.position.y = maximum.y;
         }
     }
 
