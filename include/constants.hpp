@@ -6,7 +6,7 @@ namespace constants
     {
         constexpr unsigned int width = 800;
         constexpr unsigned int height = 600;
-        constexpr unsigned int framerate = 30;
+        constexpr unsigned int framerate = 60;
     }
 
     namespace ball
