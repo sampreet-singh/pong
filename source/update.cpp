@@ -86,21 +86,25 @@ namespace
 
     void check_rectangles(World &world)
     {
-        // clang-format off
-        if (
-            check_paddle(world.ball, world.paddle_one) ||
-            check_paddle(world.ball, world.paddle_two)
-        )
+        float correction = world.ball.radius + world.paddle_two.size.x / 2.f;
+
+        if (check_paddle(world.ball, world.paddle_one))
         {
             world.ball.velocity.x *= -1.f;
+            world.ball.position.x = world.paddle_one.position.x + correction;
         }
-        // clang-format on
+
+        if (check_paddle(world.ball, world.paddle_two))
+        {
+            world.ball.velocity.x *= -1.f;
+            world.ball.position.x = world.paddle_two.position.x - correction;
+        }
     }
 
     void check_collisions(World &world)
     {
-        check_boundaries(world);
         check_rectangles(world);
+        check_boundaries(world);
     }
 }
 
