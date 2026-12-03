@@ -24,12 +24,16 @@ namespace
 
     void update_positions(World &world)
     {
-        world.ball.position += world.ball.velocity;
+        static sf::Clock clock;
 
-        const Input input = keyboard_input();
+        float delta_time = clock.restart().asSeconds();
 
-        world.paddle_one.position.y += input.paddle_one * constants::paddle::speed;
-        world.paddle_two.position.y += input.paddle_two * constants::paddle::speed;
+        world.ball.position += world.ball.velocity * delta_time;
+
+        Input input = keyboard_input();
+
+        world.paddle_one.position.y += input.paddle_one * constants::paddle::speed * delta_time;
+        world.paddle_two.position.y += input.paddle_two * constants::paddle::speed * delta_time;
 
         clamp_paddle(world.paddle_one);
         clamp_paddle(world.paddle_two);
