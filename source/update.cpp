@@ -52,9 +52,16 @@ namespace
         };
         // clang-format on
 
-        if (world.ball.position.x < minimum.x || world.ball.position.x > maximum.x)
+        if (world.ball.position.x < minimum.x)
         {
             world.reset();
+            world.score_two += 1;
+        }
+
+        if (world.ball.position.x > maximum.x)
+        {
+            world.reset();
+            world.score_one += 1;
         }
 
         if (world.ball.position.y < minimum.y)

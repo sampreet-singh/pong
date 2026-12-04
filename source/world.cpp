@@ -37,6 +37,9 @@ void World::setup()
 
     ball.radius = constants::ball::radius;
 
+    score_one = 0;
+    score_two = 0;
+
     reset();
 }
 

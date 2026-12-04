@@ -1,4 +1,5 @@
 #include "render.hpp"
+#include "constants.hpp"
 
 void render(const World &world)
 {
@@ -27,6 +28,20 @@ void render(const World &world)
         WHITE
     );
     // clang-format on
+
+    const char *score_one = TextFormat("%i", world.score_one);
+    const char *score_two = TextFormat("%i", world.score_two);
+
+    constexpr Vector2 position_one = {constants::window::width * 0.25f, constants::window::height / 10.f};
+    constexpr Vector2 position_two = {constants::window::width * 0.75f, constants::window::height / 10.f};
+
+    constexpr int font_size = 48;
+
+    const Vector2 origin_one = {MeasureText(score_one, font_size) / 2.f, 0};
+    const Vector2 origin_two = {MeasureText(score_two, font_size) / 2.f, 0};
+
+    DrawTextPro(GetFontDefault(), score_one, position_one, origin_one, 0, font_size, 10, WHITE);
+    DrawTextPro(GetFontDefault(), score_two, position_two, origin_two, 0, font_size, 10, WHITE);
 
     EndDrawing();
 }

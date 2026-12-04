@@ -23,6 +23,9 @@ struct World
 
     Ball ball;
 
+    unsigned int score_one;
+    unsigned int score_two;
+
     void setup();
     void reset();
 };
