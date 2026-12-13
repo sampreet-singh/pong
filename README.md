@@ -17,3 +17,11 @@ The game supports local multiplayer, allowing two players to play on the same co
 <p align="center">
     <img src="keyboard.png" width="800"/>
 </p>
+
+## Build instructions
+
+To build the project locally, you will need a C++17 compiler, cmake, and raylib. After installing the required dependencies, generate the build system using cmake and run the following command to build the project:
+
+```bash
+cmake --build build
+```
